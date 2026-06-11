@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+
+
+    <meta name="description" content="">
+
+
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="" />
+    <meta property="og:url" content="" />
+    <meta property="og:type" content="website" />
+</head>
+
+<body>
+
+<div id="mensagem"></div>
+    <div class="form-header">
+        <h1>TechHorizon 2026</h1>
+        <h2>Congresso Nacional de Tecnologia</h2>
+    </div>
+    <form action="" id="cadastroForm">
+        <fieldset>
+            <legend>Cadastro</legend>
+            <div class="form-group" id="group-nome">
+                <label for="nome" class="form-label">Nome completo</label>
+                <input type="text" name="nome" id="nome" class="form-input" placeholder="Digite seu nome completo">
+            </div>
+
+            <div class="form-group" id="group-endereco">
+                <label for="endereco" class="form-label">Endereço completo</label>
+                <input type="text" name="endereco" id="endereco" class="form-input"
+                    placeholder="Rua, número, bairro...">
+            </div>
+
+            <div class="form-group" id="group-cep">
+                <label for="cep" class="form-label">CEP</label>
+                <input type="text" name="cep" id="cep" class="form-input" inputmode="numeric" maxlength="9"
+                    placeholder="00000-000">
+            </div>
+
+            <div class="form-group" id="group-cidade">
+                <label for="cidade" class="form-label">Cidade</label>
+                <input type="text" name="cidade" id="cidade" class="form-input" placeholder="Sua cidade">
+            </div>
+
+            <div class="form-group" id="group-uf">
+                <label for="uf" class="form-label">UF</label>
+                <select name="uf" id="uf" class="form-select">
+                    <option value="" disabled selected>Selecione a UF</option>
+                    <option value="AC">AC</option>
+                    <option value="AL">AL</option>
+                    <option value="AM">AM</option>
+                    <option value="AP">AP</option>
+                    <option value="BA">BA</option>
+                    <option value="CE">CE</option>
+                    <option value="DF">DF</option>
+                    <option value="ES">ES</option>
+                    <option value="GO">GO</option>
+                    <option value="MA">MA</option>
+                    <option value="MG">MG</option>
+                    <option value="MS">MS</option>
+                    <option value="MT">MT</option>
+                    <option value="PA">PA</option>
+                    <option value="PB">PB</option>
+                    <option value="PE">PE</option>
+                    <option value="PI">PI</option>
+                    <option value="PR">PR</option>
+                    <option value="RJ">RJ</option>
+                    <option value="RN">RN</option>
+                    <option value="RO">RO</option>
+                    <option value="RR">RR</option>
+                    <option value="RS">RS</option>
+                    <option value="SC">SC</option>
+                    <option value="SE">SE</option>
+                    <option value="SP">SP</option>
+                    <option value="TO">TO</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="group-email">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" name="email" id="email" class="form-input" placeholder="exemplo@email.com">
+            </div>
+
+            <div class="form-group" id="group-sexo">
+                <label for="genero" class="form-label">Sexo</label>
+                <select name="sexo" id="genero" class="form-select">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="F">Feminino</option>
+                    <option value="M">Masculino</option>
+                    <option value="NB">Não-binário</option>
+                    <option value="O">Outro</option>
+                    <option value="NR">Prefiro não responder</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="group-telefone">
+                <label for="telefone" class="form-label">Telefone</label>
+                <input type="text" name="telefone" id="telefone" class="form-input" inputmode="numeric"
+                    placeholder="(00) 00000-0000">
+            </div>
+
+            <div class="form-group" id="group-cpf">
+                <label for="cpf" class="form-label">CPF</label>
+                <input type="text" name="cpf" id="cpf" class="form-input" inputmode="numeric" maxlength="14"
+                    placeholder="000.000.000-00">
+            </div>
+
+        </fieldset>
+        <fieldset>
+            <legend>Informações profissionais</legend>
+            <div class="form-group" id="group-cargo">
+                <label for="cargo" class="form-label">Cargo</label>
+                <input type="text" name="cargo" id="cargo" class="form-input" placeholder="Ex: Desenvolvedor Software">
+            </div>
+
+            <div class="form-group" id="group-empresa">
+                <label for="empresa" class="form-label">Empresa onde trabalha</label>
+                <input type="text" name="empresa" id="empresa" class="form-input" placeholder="Nome da empresa">
+            </div>
+
+            <div class="form-group" id="group-tempo-profissao">
+                <label for="tempo-profissao" class="form-label">Tempo de profissão</label>
+                <input type="text" name="tempo-profissao" id="tempo-profissao" class="form-input">
+            </div>
+
+            <div class="form-group" id="group-salario">
+                <label for="salario" class="form-label">Salário</label>
+                <input type="text" name="salario" id="salario" class="form-input" inputmode="decimal" placeholder="R$ 1.500,00">
+            </div>
+
+        </fieldset>
+        <fieldset>
+            <legend>Selecione as palestras que deseja assistir:</legend>
+
+            <div class="form-group" id="group-palestras">
+                <span class="form-label">Selecione as palestras de interesse:</span>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="ia_carreira" class="form-checkbox-input">
+                        Inteligência Artificial no Cotidiano: Como Ela Vai Mudar Sua Carreira
+                    </label>
+                </div>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="seguranca_digital" class="form-checkbox-input">
+                        Privacidade e Segurança Digital: Como Proteger Seus Dados na Era Conectada
+                    </label>
+                </div>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="futuro_trabalho" class="form-checkbox-input">
+                        O Futuro do Trabalho: Tendências Globais e Novas Profissões
+                    </label>
+                </div>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="produtividade_ia" class="form-checkbox-input">
+                        Hackeando a Produtividade: Ferramentas de IA para o Dia a Dia
+                    </label>
+                </div>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="criatividade_digital"
+                            class="form-checkbox-input">
+                        Economia da Atenção: Como Criar Conteúdo Relevante no Caos Digital
+                    </label>
+                </div>
+
+                <div class="form-checkbox-wrapper">
+                    <label class="form-checkbox-label">
+                        <input type="checkbox" name="palestras" value="lideranca_remota" class="form-checkbox-input">
+                        Liderança 4.0: Gerenciando Equipes de Alta Performance no Trabalho Remoto
+                    </label>
+                </div>
+
+            </div>
+        </fieldset>
+        <div class="form-actions">
+            <button type="submit" id="btn-enviar" class="btn btn-enviar">Enviar</button>
+            <button type="reset" id="btn-limpar" class="btn btn-limpar">Limpar</button>
+        </div>
+    </form>
+</body>
+
+</html>

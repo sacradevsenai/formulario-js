@@ -1,0 +1,174 @@
+body{
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+/* Cabeçalho do formulário para alinhar os títulos */
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;                /* Reduz o espaço padrão esquisito entre h1 e h2 */
+    margin-bottom: 28px;     /* Afasta o cabeçalho do primeiro campo do formulário */
+}
+
+/* Padronização do Título Principal */
+.form-header h1 {
+    font-family: inherit;
+    font-size: 28px;         /* Tamanho de destaque, mas elegante */
+    font-weight: 800;        /* Bem robusto/bold */
+    color: #111;             /* Tom escuro principal */
+    margin: 0;               /* Reseta as margens padrões do navegador */
+}
+
+/* Padronização do Subtítulo */
+.form-header h2 {
+    font-family: inherit;
+    font-size: 16px;         /* Mesma proporção do legend */
+    font-weight: 400;         /* Peso regular para dar contraste com o h1 */
+    color: #666;             /* Tom cinza discreto e elegante */
+    margin: 0;               /* Reseta as margens padrões do navegador */
+}
+
+/* Aplica o layout flexbox vertical para os blocos de cada campo */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px; /* Espaço entre a label e o input/select */
+    margin-bottom: 16px; /* Espaço entre um bloco de campo e outro */
+}
+
+/* Opcional: Garante que os inputs e selects ocupem 100% da largura do bloco */
+.form-input, 
+.form-select {
+    width: 100%;
+    max-width: 400px; /* Limita o tamanho máximo para não esticar demais em telas grandes */
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Garante que o padding não quebre a largura */
+}
+
+/* Opcional: Estilização básica para as etiquetas */
+.form-label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Padronização do título do agrupamento (Legend) */
+fieldset legend {
+    font-family: inherit;
+    font-size: 16px;          /* Levemente maior que as labels comuns (14px) para dar hierarquia */
+    font-weight: 700;          /* Bem destacado */
+    color: #111;               /* Um tom ligeiramente mais escuro que as labels comuns */
+    padding: 0 10px;           /* Evita que as bordas do fieldset encostem no texto */
+    margin-bottom: 12px;       /* Afasta o título dos campos que vêm abaixo */
+}
+
+/* Opcional: Ajuste no Fieldset para combinar com o design limpo */
+fieldset {
+    border: 1px solid #e0e0e0; /* Uma borda cinza bem sutil e moderna */
+    border-radius: 6px;        /* Cantos levemente arredondados combinando com os inputs */
+    padding: 20px;             /* Espaço interno para os campos respirarem */
+    margin-bottom: 24px;       /* Espaçamento entre seções diferentes de formulário */
+}
+
+/* Container para posicionar os botões lado a lado */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;           /* Espaço entre os dois botões */
+    margin-top: 24px;    /* Afasta os botões do último campo do formulário */
+    margin-bottom: 2rem;
+}
+
+/* Classe Base do Botão (Aplica o tamanho e formato para ambos) */
+.btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Botão Enviar (Destaque Principal) */
+.btn-enviar {
+    background-color: #007bff; /* Azul moderno */
+    color: #ffffff;
+}
+
+.btn-enviar:hover {
+    background-color: #0056b3; /* Azul mais escuro ao passar o mouse */
+}
+
+/* Botão Limpar (Secundário/Discreto) */
+.btn-limpar {
+    background-color: #f8f9fa; /* Cinza bem claro */
+    color: #495057;
+    border: 1px solid #ced4da;  /* Borda sutil */
+}
+
+.btn-limpar:hover {
+    background-color: #e2e6ea; /* Cinza um pouco mais escuro no hover */
+    color: #212529;
+}
+
+/* Efeito de clique (Feedback visual ao pressionar) */
+.btn:active {
+    transform: scale(0.98); /* Dá um leve efeito de "afundar" ao clicar */
+}
+
+/* Estilo base da caixinha de mensagem (quando ela aparece) */
+.mensagem {
+    padding: 12px 16px;
+    margin-bottom: 20px; /* Afasta a mensagem do título ou dos campos abaixo */
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: block; /* Garante que ela se comporte como um bloco visível */
+    text-align: left;
+}
+
+/* Cor de fundo e do texto se a mensagem for de ERRO */
+.mensagem.error {
+    background-color: #fde8e8; /* Vermelho bem claro de fundo */
+    color: #e11d48;            /* Texto em vermelho escuro para leitura */
+    border: 1px solid #fca5a5; /* Borda sutil vermelha */
+}
+
+/* Cor de fundo e do texto se a mensagem for de SUCESSO */
+.mensagem.success {
+    background-color: #def7ec; /* Verde bem claro de fundo */
+    color: #03543f;            /* Texto em verde escuro para leitura */
+    border: 1px solid #84e1bc; /* Borda sutil verde */
+}
+
+/* A REGRA MÁGICA: Esconde a div completamente da tela */
+.hidden {
+    display: none !important;
+}
+
+@media screen and (max-width: 420px) {
+    /* O CSS aqui dentro só roda em telas de 420px de largura para baixo */
+    
+    .form-header h1 {
+        font-size: 22px; /* Diminui um pouco o título para não quebrar linha no celular */
+    }
+    
+    .form-input, 
+    .form-select {
+        max-width: 100%; /* Garante que os campos ocupem toda a largura da tela do celular */
+    }
+    
+    fieldset {
+        padding: 12px; /* Reduz o espaçamento interno do fieldset para ganhar espaço na tela pequena */
+    }
+}
+
